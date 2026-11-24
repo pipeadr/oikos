@@ -97,9 +97,9 @@ function oikos_template_assets() {
 			'condition' => static fn() => is_page_template( 'templates/servicios.php' ),
 			'css'       => 'css/hero-split.css',
 		),
-		// Hero foto B/N de fondo con texto a la derecha: plantilla Servicio.
+		// Hero foto B/N de fondo con texto a la derecha: Servicio y El método.
 		'oikos-hero-backdrop' => array(
-			'condition' => static fn() => is_page_template( 'templates/servicio.php' ),
+			'condition' => static fn() => is_page_template( array( 'templates/servicio.php', 'templates/metodo.php' ) ),
 			'css'       => 'css/hero-backdrop.css',
 		),
 		// Foto + texto: Inicio y Servicio. Se agregan aquí Nosotros y El método al construirlas.
