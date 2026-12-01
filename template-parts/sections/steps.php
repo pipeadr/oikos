@@ -20,11 +20,18 @@
  *                           Lo que va entre *asteriscos* sale en negrita
  *                           (oikos_highlight_html()).
  * - heading_level  (int)    2–4. Los títulos de paso van un nivel más abajo.
- * - steps          (array)  Lista de array{title:string,text:string}.
+ * - steps          (array)  Lista de array{title:string,text:string}. El
+ *                           título es opcional (un paso sin título ni texto
+ *                           se descarta): sin título no se imprime el
+ *                           encabezado del paso y el <li> lleva
+ *                           __item--no-title. Si ningún paso tiene título, la
+ *                           sección lleva --text-only (El método, "Qué vas
+ *                           a lograr…").
  * - link           (array)  url, title, target. Opcional.
  * - button_variant (string) 'primary' | 'secondary'.
  * - track          (string) data-track del botón.
  * - track_location (string) data-track-location del botón.
+ * - class          (string) Clases extra de la sección. Opcional.
  *
  * @package oikos
  */
@@ -44,6 +51,7 @@ $oikos_args = wp_parse_args(
 		'button_variant' => 'primary',
 		'track'          => '',
 		'track_location' => '',
+		'class'          => '',
 	)
 );
 
@@ -52,14 +60,18 @@ $oikos_title = trim( (string) $oikos_args['title'] );
 $oikos_steps = array();
 foreach ( (array) $oikos_args['steps'] as $oikos_step ) {
 	$oikos_step_title = isset( $oikos_step['title'] ) ? trim( (string) $oikos_step['title'] ) : '';
+	$oikos_step_text  = isset( $oikos_step['text'] ) ? trim( (string) $oikos_step['text'] ) : '';
 
-	if ( '' !== $oikos_step_title ) {
+	if ( '' !== $oikos_step_title || '' !== $oikos_step_text ) {
 		$oikos_steps[] = array(
 			'title' => $oikos_step_title,
-			'text'  => isset( $oikos_step['text'] ) ? trim( (string) $oikos_step['text'] ) : '',
+			'text'  => $oikos_step_text,
 		);
 	}
 }
+
+// Ningún paso con título: disposición de solo texto.
+$oikos_text_only = $oikos_steps && ! array_filter( array_column( $oikos_steps, 'title' ), 'strlen' );
 
 if ( '' === $oikos_title || ! $oikos_steps ) {
 	return;
@@ -83,6 +95,14 @@ $oikos_classes = sprintf(
 	$oikos_layout,
 	$oikos_bg
 );
+
+if ( $oikos_text_only ) {
+	$oikos_classes .= ' oikos-steps--text-only';
+}
+
+if ( '' !== trim( (string) $oikos_args['class'] ) ) {
+	$oikos_classes .= ' ' . trim( (string) $oikos_args['class'] );
+}
 ?>
 <section class="<?php echo esc_attr( $oikos_classes ); ?>" aria-labelledby="<?php echo esc_attr( $oikos_title_id ); ?>">
 	<div class="oikos-container oikos-steps__inner">
@@ -104,18 +124,20 @@ $oikos_classes = sprintf(
 		<div class="oikos-steps__body">
 			<ol class="oikos-steps__list">
 				<?php foreach ( $oikos_steps as $oikos_index => $oikos_step ) : ?>
-					<li class="oikos-steps__item">
+					<li class="<?php echo esc_attr( '' === $oikos_step['title'] ? 'oikos-steps__item oikos-steps__item--no-title' : 'oikos-steps__item' ); ?>">
 						<?php if ( $oikos_group_head ) : ?>
 							<div class="oikos-steps__head">
 						<?php endif; ?>
 						<span class="oikos-steps__number oikos-text-eyebrow" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $oikos_index + 1 ) ); ?></span>
 
 						<?php
-						printf(
-							'<h%1$d class="oikos-steps__title oikos-text-step">%2$s</h%1$d>',
-							(int) $oikos_level + 1,
-							esc_html( $oikos_step['title'] )
-						);
+						if ( '' !== $oikos_step['title'] ) {
+							printf(
+								'<h%1$d class="oikos-steps__title oikos-text-step">%2$s</h%1$d>',
+								(int) $oikos_level + 1,
+								esc_html( $oikos_step['title'] )
+							);
+						}
 						?>
 						<?php if ( $oikos_group_head ) : ?>
 							</div>
