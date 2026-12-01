@@ -146,11 +146,13 @@ function &oikos_faq_state() {
  * @param array  $args {
  *     @type bool $cta_fallback Botón vacío → CTA global (true, por defecto). false = sin
  *                              botón si el campo está vacío (plantilla Servicio).
+ *     @type string $class        Clases extra de la sección (p. ej. 'oikos-faq--compact':
+ *                                padding de 64 en vez del de sección).
  * }
  * @return bool true si la sección produjo HTML.
  */
 function oikos_prepare_faq_section( $track_location, $post_id = 0, $args = array() ) {
-	$args    = wp_parse_args( $args, array( 'cta_fallback' => true ) );
+	$args    = wp_parse_args( $args, array( 'cta_fallback' => true, 'class' => '' ) );
 	$state   = &oikos_faq_state();
 	$post_id = $post_id ? absint( $post_id ) : oikos_faq_post_id();
 	$items   = oikos_get_faq_items( $post_id );
@@ -171,6 +173,7 @@ function oikos_prepare_faq_section( $track_location, $post_id = 0, $args = array
 				'items'          => $items,
 				'link'           => $link,
 				'track_location' => (string) $track_location,
+				'class'          => (string) $args['class'],
 			)
 		);
 		$html = trim( (string) ob_get_clean() );

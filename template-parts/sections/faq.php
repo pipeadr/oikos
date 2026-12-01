@@ -22,6 +22,8 @@
  * - link           (array)  url, title, target. Vacío → sin botón (el respaldo
  *                           al CTA global lo decide oikos_prepare_faq_section()).
  * - track_location (string) "faq-<pagina>" para el botón y WhatsApp.
+ * - class          (string) Clases extra de la sección. --compact = padding
+ *                           de 64 (48 en móvil) en vez del de sección.
  *
  * @package oikos
  */
@@ -37,6 +39,7 @@ $oikos_args = wp_parse_args(
 		'items'          => array(),
 		'link'           => array(),
 		'track_location' => '',
+		'class'          => '',
 	)
 );
 
@@ -50,7 +53,7 @@ $oikos_level    = min( 4, max( 2, (int) $oikos_args['heading_level'] ) );
 $oikos_link     = is_array( $oikos_args['link'] ) ? $oikos_args['link'] : array();
 $oikos_title_id = wp_unique_id( 'oikos-faq-' );
 ?>
-<section class="oikos-section oikos-faq" aria-labelledby="<?php echo esc_attr( $oikos_title_id ); ?>">
+<section class="<?php echo esc_attr( trim( 'oikos-section oikos-faq ' . $oikos_args['class'] ) ); ?>" aria-labelledby="<?php echo esc_attr( $oikos_title_id ); ?>">
 	<div class="oikos-container">
 		<div class="oikos-faq__inner">
 			<div class="oikos-faq__intro">
