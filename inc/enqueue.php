@@ -107,10 +107,20 @@ function oikos_template_assets() {
 			'condition' => static fn() => ( is_front_page() && is_page() ) || is_page_template( 'templates/servicio.php' ),
 			'css'       => 'css/media-text.css',
 		),
-		// Pasos: Inicio (split), Servicios general (rows) y Servicio (columns).
+		// Pasos: Inicio (split), Servicios general (rows), Servicio y El método (columns).
 		'oikos-steps'         => array(
-			'condition' => static fn() => ( is_front_page() && is_page() ) || is_page_template( array( 'templates/servicios.php', 'templates/servicio.php' ) ),
+			'condition' => static fn() => ( is_front_page() && is_page() ) || is_page_template( array( 'templates/servicios.php', 'templates/servicio.php', 'templates/metodo.php' ) ),
 			'css'       => 'css/steps.css',
+		),
+		// Tarjetas de público ("¿A quiénes va dirigido?"): El método.
+		'oikos-audience'      => array(
+			'condition' => static fn() => is_page_template( 'templates/metodo.php' ),
+			'css'       => 'css/audience.css',
+		),
+		// Texto + formulario CF7: El método. Se agrega aquí Contacto al construirla.
+		'oikos-form-split'    => array(
+			'condition' => static fn() => is_page_template( 'templates/metodo.php' ),
+			'css'       => 'css/form-split.css',
 		),
 		// Badges (sellos de confianza): Servicio. Se agregan aquí otras vistas que los usen.
 		'oikos-badges'        => array(
@@ -186,6 +196,11 @@ function oikos_template_assets() {
 		'oikos-home'          => array(
 			'condition' => static fn() => is_front_page() && is_page(),
 			'css'       => 'css/home.css',
+		),
+		// Piezas propias de El método (espaciado de "Qué vas a lograr").
+		'oikos-metodo'        => array(
+			'condition' => static fn() => is_page_template( 'templates/metodo.php' ),
+			'css'       => 'css/metodo.css',
 		),
 		'oikos-style-guide'   => array(
 			'condition' => static fn() => is_page_template( 'templates/style-guide.php' ),
