@@ -9,6 +9,7 @@
  * - .oikos-form__row     campo + botón en una fila (en < 768 se apilan)
  * - .oikos-form__field   <label> que envuelve un campo
  * - .oikos-form__consent casilla de autorización
+ * - .oikos-form__actions botón centrado (variante .oikos-form--stacked)
  * Modificador .oikos-form--inverse: sobre fondos oscuros (textos crema).
  *
  * Estados de CF7 en el <form>: .submitting, .invalid, .unaccepted, .sent,
@@ -304,6 +305,65 @@
 		top: auto;
 		bottom: calc((var(--field-height) - 1rem) / 2);
 		right: var(--spacing-2);
+	}
+}
+
+/* ==========================================================================
+   Variante apilada (.oikos-form--stacked): un campo por fila a ancho
+   completo, casilla y botón centrado debajo (El método; base para Contacto).
+   Plantilla:
+     <label class="oikos-form__field">…[text* …]</label>   × N
+     <div class="oikos-form__consent">[acceptance …]…[/acceptance]</div>
+     <div class="oikos-form__actions">[submit "…"]</div>
+   ========================================================================== */
+
+/* Foco: borde oscuro (Figma) además del anillo de :focus-visible. */
+.oikos-form--stacked :is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="submit"]):focus {
+	border-color: var(--color-text-primary);
+}
+
+/* Placeholder text/secondary (≈ 10:1 sobre crema), como el Figma. */
+.oikos-form--stacked ::placeholder {
+	color: var(--color-text-secondary);
+}
+
+/* Botón centrado bajo los campos (Figma 232 × 54). La columna de la grilla
+   mide lo que el botón: el spinner comparte su celda y queda dentro, a la
+   derecha del texto. */
+.oikos-form__actions {
+	display: grid;
+	grid-template-columns: auto;
+	justify-content: center;
+}
+
+.oikos-form__actions .wpcf7-submit {
+	grid-area: 1 / 1;
+	min-width: 14.5rem; /* 232 */
+	padding-inline: var(--spacing-3); /* 24: "Quiero recibir la primicia" mide 232, como el Figma */
+}
+
+.oikos-form__actions .wpcf7-spinner {
+	grid-area: 1 / 1;
+	justify-self: end;
+	align-self: center;
+	margin: 0 var(--spacing-1) 0 0;
+	color: var(--color-content-inverse); /* botón primario: texto crema */
+	pointer-events: none;
+}
+
+@media (max-width: 47.9375rem) { /* < 768: botón a ancho completo */
+	.oikos-form__actions {
+		grid-template-columns: minmax(0, 1fr);
+		justify-content: stretch;
+	}
+
+	.oikos-form__actions .wpcf7-submit {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.oikos-form__actions .wpcf7-spinner {
+		margin-right: var(--spacing-2);
 	}
 }
 
