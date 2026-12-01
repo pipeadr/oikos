@@ -107,7 +107,8 @@ function oikos_the_icon( $name, $class = '' ) {
 function oikos_decor( $name, $class = '' ) {
 	static $cache = array();
 
-	$name = sanitize_file_name( $name );
+	// Admite subcarpetas ('metodo/figura-1'): cada tramo se sanea por separado.
+	$name = implode( '/', array_filter( array_map( 'sanitize_file_name', explode( '/', (string) $name ) ), 'strlen' ) );
 
 	if ( ! isset( $cache[ $name ] ) ) {
 		$file           = oikos_asset_path( 'img/' . $name . '.svg' );
