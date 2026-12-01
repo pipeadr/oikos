@@ -134,18 +134,27 @@
 
 /* ==========================================================================
    Variante con subtítulo (El método)
-   Medido en el Figma (1366): H2 Display S (mismo tamaño que el H1) en una
-   línea de ≈ 480; párrafo más angosto (8 líneas, ≈ 410); bloque centrado
+   Medido en el Figma (1366): columna de 450 que empieza a ≈ 320 del borde
+   superior; H2 Display S (mismo tamaño que el H1) en una línea de ≈ 480; párrafo más angosto (8 líneas, ≈ 410); bloque centrado
    en la foto por debajo del header (centro ≈ 485 desde arriba, no en los
    primeros 768 como en las terapias).
    ========================================================================== */
 
 .oikos-hero-backdrop--has-subtitle {
-	--hero-backdrop-text: 30.25rem; /* 484: el H2 cabe en una línea */
+	--hero-backdrop-text: 28.125rem; /* 450, medido en el Figma */
 }
 
 .oikos-hero-backdrop__subtitle {
 	color: var(--color-text-primary);
+}
+
+/* El H2 del Figma (≈ 482 en una línea) es más ancho que la columna de 450:
+   como allí, se sale hacia la derecha (36 px, dentro del margen). Un texto
+   más largo se parte en líneas como siempre. Solo en desktop (lado a lado). */
+@media (min-width: 80rem) {
+	.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__subtitle {
+		margin-inline-end: -2.25rem;
+	}
 }
 
 .oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__text {
