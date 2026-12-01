@@ -1,0 +1,195 @@
+{
+    "key": "group_oikos_metodo",
+    "title": "El método",
+    "fields": [
+        {
+            "key": "field_oikos_metodo_tab_hero",
+            "label": "Hero",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_oikos_metodo_hero_imagen",
+            "label": "Imagen",
+            "name": "oikos_metodo_hero_imagen",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Foto horizontal de al menos 2400 × 1500 px, con la pareja a la izquierda y el lado derecho claro (ahí va el texto). Se muestra en blanco y negro aunque se suba a color. Es la imagen principal de la página (la primera que se carga). El texto alternativo se edita en la biblioteca de medios.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg,jpeg,png,webp,avif",
+            "allow_in_bindings": 0,
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_oikos_metodo_hero_foco_x",
+            "label": "Punto focal horizontal",
+            "name": "oikos_metodo_hero_foco_x",
+            "aria-label": "",
+            "type": "range",
+            "instructions": "Qué parte de la foto se conserva al recortarla (en pantallas angostas y en móvil): 0 % = izquierda, 100 % = derecha. Apúntalo a la pareja.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 50,
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "prepend": "",
+            "append": "%",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_oikos_metodo_hero_foco_y",
+            "label": "Punto focal vertical",
+            "name": "oikos_metodo_hero_foco_y",
+            "aria-label": "",
+            "type": "range",
+            "instructions": "0 % = arriba, 100 % = abajo.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 50,
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "prepend": "",
+            "append": "%",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_oikos_metodo_hero_titulo",
+            "label": "Título (H1)",
+            "name": "oikos_metodo_hero_titulo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Si se deja vacío, se usa el título de la página. Cada salto de línea se respeta en tablet y escritorio (en móvil el título se reparte solo). Encierra entre asteriscos la parte que va en negrita; si la negrita sigue en la línea siguiente, ciérrala y ábrela de nuevo en cada línea, por ejemplo:\nRedescubre *tu forma de*\n*amar y comunicarte* en pareja",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_oikos_metodo_hero_subtitulo",
+            "label": "Subtítulo (H2)",
+            "name": "oikos_metodo_hero_subtitulo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Opcional. Va sobre el texto, a la derecha. Ideal en una línea (máx. ~30 caracteres).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_oikos_metodo_hero_texto",
+            "label": "Texto",
+            "name": "oikos_metodo_hero_texto",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": "br"
+        },
+        {
+            "key": "field_oikos_metodo_hero_boton",
+            "label": "Botón",
+            "name": "oikos_metodo_hero_boton",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Si se deja vacío, lleva al formulario de esta página (#formulario) con el texto \"Recibe información del curso\". Para enlazar al formulario, escribe #formulario como URL.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "allow_in_bindings": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "templates/metodo.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "Contenido de la landing El método (curso para parejas), una pestaña por sección.",
+    "show_in_rest": 0,
+    "modified": 1795482834
+}

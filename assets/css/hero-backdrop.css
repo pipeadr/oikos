@@ -4,11 +4,12 @@
  *
  * .oikos-hero-backdrop                sección (foto a sangre detrás)
  *   __inner                           contenedor (grid)
- *     __title                         H1 arriba a la izquierda
- *     __media > img                   foto LCP (absoluta en ≥ 768; en flujo en móvil)
- *     __content                       párrafo + CTA, a la derecha y centrados
+ *     __title                         H1 arriba a la izquierda (__break = salto manual, ≥ 768)
+ *     __media > img                   foto LCP (absoluta en ≥ 1024; en flujo debajo)
+ *     __content                       [__subtitle H2] + párrafo + CTA, a la derecha y centrados
  *
- * Modificadores: --has-media (hay foto), --grayscale (filtro B/N).
+ * Modificadores: --has-media (hay foto), --grayscale (filtro B/N),
+ * --has-subtitle (El método: columna más ancha y centrado en la foto).
  * --hero-focus (inline): punto focal editable → object-position.
  *
  * Medidas del diseño (1366): foto de ≈ 850 de alto desde el borde superior
@@ -132,6 +133,86 @@
 }
 
 /* ==========================================================================
+   Variante con subtítulo (El método)
+   Medido en el Figma (1366): H2 Display S (mismo tamaño que el H1) en una
+   línea de ≈ 480; párrafo más angosto (8 líneas, ≈ 410); bloque centrado
+   en la foto por debajo del header (centro ≈ 485 desde arriba, no en los
+   primeros 768 como en las terapias).
+   ========================================================================== */
+
+.oikos-hero-backdrop--has-subtitle {
+	--hero-backdrop-text: 30.25rem; /* 484: el H2 cabe en una línea */
+}
+
+.oikos-hero-backdrop__subtitle {
+	color: var(--color-text-primary);
+}
+
+.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__text {
+	max-inline-size: 26rem; /* 416 */
+}
+
+/* - Margen inferior negativo = el padding de la sección: el centro queda en
+     la foto completa (bajo el header), no en el contenedor.
+   - Margen derecho negativo: como en el Figma, el bloque entra ≈ 30 en el
+     margen del contenedor (x 786–1270 en 1366) y deja libre la cara de la
+     persona de la derecha (≈ 767). */
+.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__content {
+	margin-block: var(--header-offset) calc(var(--spacing-10) * -1);
+	margin-inline: var(--spacing-4) calc(var(--spacing-4) * -1);
+}
+
+/* 1024–1279: con la foto del diseño recortada a este ancho, el bloque
+   (más ancho que en las terapias) quedaría sobre la pareja, así que esta
+   variante se apila desde antes. La foto va 16:9 para no ocupar toda la
+   pantalla (4:3 por debajo de 1024, como en las terapias). */
+@media (min-width: 64rem) and (max-width: 79.9375rem) {
+	.oikos-hero-backdrop--has-subtitle {
+		padding-bottom: var(--space-section);
+	}
+
+	.oikos-hero-backdrop--has-subtitle::before {
+		content: none;
+	}
+
+	.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__inner {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"title"
+			"media"
+			"content";
+		row-gap: var(--spacing-3);
+		min-height: 0;
+	}
+
+	.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__media {
+		grid-area: media;
+		position: relative;
+		inset: auto;
+		z-index: auto;
+		width: 100vw;
+		max-width: none;
+		height: auto;
+		margin-inline: calc(50% - 50vw);
+	}
+
+	.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__media img {
+		position: static;
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__content {
+		max-inline-size: 36rem;
+		margin: 0;
+	}
+
+	.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__text {
+		max-inline-size: none;
+	}
+}
+
+/* ==========================================================================
    Tablet y móvil (< 1024): título, foto y texto apilados
    Con la foto del diseño las personas ocupan ≈ 58 % del ancho; por debajo
    de 1024 la foto se recorta a lo alto y la columna de texto quedaría
@@ -175,13 +256,23 @@
 		aspect-ratio: 4 / 3;
 	}
 
-	.oikos-hero-backdrop__content {
+	.oikos-hero-backdrop__content,
+	.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__content {
 		max-inline-size: 36rem;
-		margin-block: 0;
+		margin: 0;
+	}
+
+	.oikos-hero-backdrop--has-subtitle .oikos-hero-backdrop__text {
+		max-inline-size: none;
 	}
 }
 
 @media (max-width: 47.9375rem) {
+	/* En móvil el título se reparte solo. */
+	.oikos-hero-backdrop__break {
+		display: none;
+	}
+
 	.oikos-hero-backdrop__content {
 		max-inline-size: none;
 		align-items: stretch; /* el botón --block-mobile ocupa el ancho */
