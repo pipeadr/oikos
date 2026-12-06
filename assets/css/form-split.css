@@ -1,0 +1,59 @@
+/**
+ * Oikos — Sección texto + formulario (template-parts/sections/form-split.php).
+ *
+ * .oikos-form-split                  sección (con .oikos-section)
+ *   __inner                          grid: intro | formulario (295 | 767 en 1110, gap 48)
+ *     __intro                        H2 Heading (__break = salto manual, ≥ 768) + texto Body
+ *     __form                         formulario CF7 (.oikos-form--stacked, forms.css)
+ *
+ * Fondos: --bg-cream, --bg-topics (radial arena abajo a la derecha, como
+ * "Todo lo que puedes trabajar…").
+ * < 1024: una columna (texto arriba, máx. 36rem; formulario a ancho completo).
+ */
+
+.oikos-form-split {
+	padding-block: min(var(--space-section), var(--spacing-8)); /* 48 → 64 */
+	background-color: var(--color-surface-base);
+	color: var(--color-text-primary);
+}
+
+.oikos-form-split--bg-topics {
+	background-image: var(--gradient-topics);
+}
+
+.oikos-form-split__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--spacing-4); /* 32 apilado */
+}
+
+.oikos-form-split__intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-2); /* 16 */
+	max-width: 36rem;
+	min-width: 0;
+}
+
+/* Sin el balance global: el salto lo pone el editor ("Vive El Método / en primicia"). */
+.oikos-form-split__heading {
+	text-wrap: wrap;
+}
+
+.oikos-form-split__form {
+	min-width: 0;
+}
+
+@media (min-width: 64rem) {
+	.oikos-form-split__inner {
+		grid-template-columns: minmax(0, 295fr) minmax(0, 767fr);
+		gap: var(--spacing-6); /* 48 */
+		align-items: start;
+	}
+}
+
+@media (max-width: 47.9375rem) {
+	.oikos-form-split__break {
+		display: none;
+	}
+}

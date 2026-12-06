@@ -169,6 +169,371 @@
             },
             "return_format": "array",
             "allow_in_bindings": 0
+        },
+        {
+            "key": "field_oikos_metodo_tab_publico",
+            "label": "Público",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_oikos_metodo_publico_titulo",
+            "label": "Título",
+            "name": "oikos_metodo_publico_titulo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Si se deja vacío, la sección no se muestra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "¿A quiénes va dirigido este reto?",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_oikos_metodo_publico_tarjetas",
+            "label": "Tarjetas",
+            "name": "oikos_metodo_publico_tarjetas",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Entre 2 y 6. En computador las tarjetas se acomodan en filas según su ancho: Grande + Pequeña + Resto llenan una fila, y Mediana + Resto otra. Termina cada fila con una tarjeta «Resto» (ocupa lo que queda). En tablet van de a dos y en celular una debajo de otra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 2,
+            "max": 6,
+            "collapsed": "field_oikos_metodo_publico_tarjetas_titulo",
+            "button_label": "Agregar tarjeta",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_oikos_metodo_publico_tarjetas_titulo",
+                    "label": "Título",
+                    "name": "titulo",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Máx. 60 caracteres.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": 60,
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_oikos_metodo_publico_tarjetas"
+                },
+                {
+                    "key": "field_oikos_metodo_publico_tarjetas_descripcion",
+                    "label": "Descripción",
+                    "name": "descripcion",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "Una o dos frases (máx. 160 caracteres).",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": 160,
+                    "allow_in_bindings": 0,
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_oikos_metodo_publico_tarjetas"
+                },
+                {
+                    "key": "field_oikos_metodo_publico_tarjetas_ancho",
+                    "label": "Ancho (computador)",
+                    "name": "ancho",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "lg": "Grande",
+                        "md": "Mediana",
+                        "sm": "Pequeña",
+                        "fill": "Resto de la fila"
+                    },
+                    "default_value": "fill",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_oikos_metodo_publico_tarjetas"
+                },
+                {
+                    "key": "field_oikos_metodo_publico_tarjetas_figura",
+                    "label": "Ilustración",
+                    "name": "figura",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Líneas decorativas al borde derecho de la tarjeta.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "0": "Ninguna",
+                        "1": "Figura 1",
+                        "2": "Figura 2",
+                        "3": "Figura 3",
+                        "4": "Figura 4",
+                        "5": "Figura 5"
+                    },
+                    "default_value": "0",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_oikos_metodo_publico_tarjetas"
+                }
+            ]
+        },
+        {
+            "key": "field_oikos_metodo_tab_logros",
+            "label": "Logros",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_oikos_metodo_logros_titulo",
+            "label": "Título",
+            "name": "oikos_metodo_logros_titulo",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Lo que vaya entre *asteriscos* sale en negrita. Si se deja vacío, la sección no se muestra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "¿Qué vas a lograr *en tres meses*?",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_oikos_metodo_logros_lista",
+            "label": "Logros",
+            "name": "oikos_metodo_logros_lista",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Entre 2 y 6, en orden (en computador van de a tres). El número (01, 02…) lo pone el tema.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 2,
+            "max": 6,
+            "collapsed": "field_oikos_metodo_logros_lista_texto",
+            "button_label": "Agregar logro",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_oikos_metodo_logros_lista_titulo",
+                    "label": "Título (opcional)",
+                    "name": "titulo",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Normalmente vacío: en el diseño solo va el texto.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_oikos_metodo_logros_lista"
+                },
+                {
+                    "key": "field_oikos_metodo_logros_lista_texto",
+                    "label": "Texto",
+                    "name": "texto",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "Una o dos frases.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_oikos_metodo_logros_lista"
+                }
+            ]
+        },
+        {
+            "key": "field_oikos_metodo_tab_formulario",
+            "label": "Formulario",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_oikos_metodo_formulario_titulo",
+            "label": "Título",
+            "name": "oikos_metodo_formulario_titulo",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Cada salto de línea se respeta en tablet y computador. Lo que vaya entre *asteriscos* sale en negrita.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Vive *El Método*\nen primicia",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_oikos_metodo_formulario_texto",
+            "label": "Texto",
+            "name": "oikos_metodo_formulario_texto",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Déjanos tus datos y te avisaremos antes que a nadie cuando abramos los cupos.",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_oikos_metodo_formulario_formulario",
+            "label": "Formulario",
+            "name": "oikos_metodo_formulario_formulario",
+            "aria-label": "",
+            "type": "post_object",
+            "instructions": "Formulario de Contact Form 7 (nombre, correo y WhatsApp). Si se deja vacío o se borra el formulario, la sección no se muestra. El botón «Recibe información» del hero lleva aquí (#formulario).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "wpcf7_contact_form"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "allow_in_bindings": 0,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": []
         }
     ],
     "location": [
@@ -191,5 +556,5 @@
     "active": true,
     "description": "Contenido de la landing El método (curso para parejas), una pestaña por sección.",
     "show_in_rest": 0,
-    "modified": 1795482834
+    "modified": 1796092369
 }

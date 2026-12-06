@@ -1,0 +1,182 @@
+/**
+ * Oikos — Tarjetas de público ("¿A quiénes va dirigido este reto?", El método).
+ *
+ * .oikos-audience                      sección (con .oikos-section)
+ *   __inner                            contenedor: título + tarjetas (gap 32)
+ *     __heading                        H2 Heading centrado
+ *     __cards                          contenedor de consulta
+ *       __grid                         <ul> bento (flex-wrap) / grilla en tablet
+ *         .oikos-audience-card         tarjeta arena
+ *           __figure                   ilustración de líneas (aria-hidden), detrás
+ *           __title                    Figtree 500 20/150 %
+ *           __text                     Figtree 500 16/150 %, text/secondary
+ *
+ * Grilla bento (≥ 56rem de contenedor ≈ 1024 de viewport): flex-wrap con gap
+ * 32. Pequeña, mediana y grande tienen una base fija en porcentaje del
+ * contenedor, sacada del Figma (300 / 350 / 450 de 1110); "resto" (--w-fill)
+ * crece hasta llenar su fila. En 1110: 450 · 300 · 296 / 350 · 728, y entre
+ * 1024 y 1366 todo se escala en la misma proporción. Las filas se arman
+ * solas: con 2 a 6 tarjetas no hay que tocar el CSS. La última tarjeta
+ * siempre crece, así la grilla no termina con un hueco.
+ *
+ * 36–56rem: 2 columnas iguales; la última impar ocupa la fila completa.
+ * < 36rem: una columna. Fuera del bento el alto es automático (mín. 200).
+ *
+ * Contraste: las líneas del Figma son #212121 al 10 % y oscurecen la arena
+ * donde cruzan el texto. Medido en el render (375, 768, 1366) con el fondo
+ * más oscuro bajo cada línea de texto: al 10 % la descripción daba 4.15:1;
+ * con --audience-figure-opacity 5 % da 4.58:1 (título ≥ 6.83:1). No subir
+ * la opacidad sin volver a medir.
+ */
+
+.oikos-audience {
+	padding-block: min(var(--space-section), var(--spacing-8)) var(--spacing-4); /* 48 → 64 / 32 */
+	background: var(--gradient-audience);
+	color: var(--color-text-primary);
+}
+
+.oikos-audience__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-4); /* 32 */
+}
+
+.oikos-audience__heading {
+	text-align: center;
+}
+
+.oikos-audience__cards {
+	container-type: inline-size;
+}
+
+.oikos-audience__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--spacing-3); /* 24 en móvil */
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjeta
+   -------------------------------------------------------------------------- */
+
+.oikos-audience-card {
+	position: relative;
+	isolation: isolate; /* la figura (z -1) queda sobre el fondo y bajo el texto */
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--spacing-3);
+	min-width: 0;
+	min-height: 12.5rem; /* 200 fuera del bento */
+	padding: var(--spacing-3); /* 24 */
+	overflow: clip;
+	border-radius: var(--radius-xl); /* 24 */
+	background-color: var(--color-brand-sand);
+	box-shadow: var(--shadow-card-outline);
+	color: var(--color-text-primary);
+}
+
+.oikos-audience-card__figure {
+	/* Opacidad del trazo (el SVG del Figma trae #212121 al 10 %). Al 10 %,
+	   donde la línea cruza la descripción el fondo baja a 4.15:1 con
+	   text/secondary (no AA); con este valor el peor caso medido en el
+	   render cumple 4.5:1 en 375, 768 y 1366. */
+	--audience-figure-opacity: 0.05;
+
+	position: absolute;
+	inset-block: 0;
+	right: 0;
+	z-index: -1;
+	width: auto;
+	height: 100%;
+	max-width: 60%;
+	pointer-events: none;
+}
+
+/* Gana al atributo stroke-opacity del SVG (los atributos de presentación
+   ceden ante cualquier regla CSS). */
+.oikos-audience-card__figure :is(path, circle, ellipse, line, polyline, polygon, rect) {
+	stroke-opacity: var(--audience-figure-opacity);
+}
+
+.oikos-audience-card__title {
+	max-width: 24ch;
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: var(--text-card-size); /* 18 → 20 */
+	font-weight: 500;
+	line-height: 1.5;
+	letter-spacing: 0;
+	text-wrap: balance;
+}
+
+.oikos-audience-card__text {
+	max-width: 36rem;
+	margin: 0;
+	color: var(--color-text-secondary);
+	font-family: var(--font-body);
+	font-size: var(--text-body-size); /* 16 */
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Tablet: 2 columnas (la última impar a ancho completo)
+   -------------------------------------------------------------------------- */
+
+@container (min-width: 36rem) {
+	.oikos-audience__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-4); /* 32 */
+	}
+
+	.oikos-audience-card:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Desktop: grilla bento
+   -------------------------------------------------------------------------- */
+
+@container (min-width: 56rem) {
+	.oikos-audience__grid {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.oikos-audience-card {
+		flex: 0 0 auto;
+		min-height: 15.625rem; /* 250 */
+	}
+
+	/* Porcentajes del contenedor de 1110 del Figma. */
+	.oikos-audience-card--w-sm {
+		flex-basis: 27.027%; /* 300 */
+	}
+
+	.oikos-audience-card--w-md {
+		flex-basis: 31.5315%; /* 350 */
+	}
+
+	.oikos-audience-card--w-lg {
+		flex-basis: 40.5405%; /* 450 */
+	}
+
+	/* "Resto": llena su fila; nunca menos de 13rem (si no cabe, baja). */
+	.oikos-audience-card--w-fill {
+		flex: 1 1 0;
+		min-width: 13rem;
+	}
+
+	.oikos-audience-card:last-child {
+		flex-grow: 1;
+	}
+
+	.oikos-audience-card__figure {
+		max-width: none;
+	}
+}
