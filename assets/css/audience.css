@@ -22,9 +22,11 @@
  * 36–56rem: 2 columnas iguales; la última impar ocupa la fila completa.
  * < 36rem: una columna. Fuera del bento el alto es automático (mín. 200).
  *
- * Contraste: las líneas van en surface/base (crema) sobre la arena, más
- * claras que el fondo: bajo el texto solo pueden subir su contraste
- * (título text/primary 7.4:1 sobre arena; descripción text/secondary 5:1).
+ * Contraste: las líneas del Figma son #212121 al 10 % y oscurecen la arena
+ * donde cruzan el texto. Medido en el render (375, 768, 1366) con el fondo
+ * más oscuro bajo cada línea de texto: al 10 % la descripción daba 4.15:1;
+ * con --audience-figure-opacity 5 % da 4.58:1 (título ≥ 6.83:1). No subir
+ * la opacidad sin volver a medir.
  */
 
 .oikos-audience {
@@ -78,6 +80,12 @@
 }
 
 .oikos-audience-card__figure {
+	/* Opacidad del trazo (el SVG del Figma trae #212121 al 10 %). Al 10 %,
+	   donde la línea cruza la descripción el fondo baja a 4.15:1 con
+	   text/secondary (no AA); con este valor el peor caso medido en el
+	   render cumple 4.5:1 en 375, 768 y 1366. */
+	--audience-figure-opacity: 0.05;
+
 	position: absolute;
 	inset-block: 0;
 	right: 0;
@@ -85,8 +93,13 @@
 	width: auto;
 	height: 100%;
 	max-width: 60%;
-	color: var(--color-surface-base);
 	pointer-events: none;
+}
+
+/* Gana al atributo stroke-opacity del SVG (los atributos de presentación
+   ceden ante cualquier regla CSS). */
+.oikos-audience-card__figure :is(path, circle, ellipse, line, polyline, polygon, rect) {
+	stroke-opacity: var(--audience-figure-opacity);
 }
 
 .oikos-audience-card__title {
